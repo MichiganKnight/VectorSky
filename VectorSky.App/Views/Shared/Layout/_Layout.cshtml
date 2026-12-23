@@ -1,3 +1,8 @@
+@using System.Globalization
+@using Microsoft.Extensions.Options
+@using VectorSky.App.Config
+@inject IOptions<LocationOptions> DefaultLocationOptions
+
 <!DOCTYPE html>
 
 <html lang="en" data-theme="dark" data-bs-theme="dark">
@@ -17,7 +22,7 @@
         @await RenderSectionAsync("Styles", required: false)
     </head>
     
-    <body>
+    <body data-default-name="@DefaultLocationOptions.Value.DefaultName" data-default-administrative-area="@DefaultLocationOptions.Value.DefaultAdministrativeArea" data-default-country="@DefaultLocationOptions.Value.DefaultCountry" data-default-country-code="@DefaultLocationOptions.Value.DefaultCountryCode" data-default-latitude="@DefaultLocationOptions.Value.DefaultLatitude.ToString(System.Globalization.CultureInfo.InvariantCulture)" data-default-longitude="@DefaultLocationOptions.Value.DefaultLongitude.ToString(CultureInfo.InvariantCulture)" data-default-timezone="@DefaultLocationOptions.Value.DefaultTimezone">
         <partial name="Layout/_Navbar" />
         
         <div class="container-fluid app-content">
@@ -39,6 +44,8 @@
         <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
 
         <script src="~/js/core/appState.js" asp-append-version="true"></script>
+        <script src="~/js/core/favorites.js" asp-append-version="true"></script>
+        <script src="~/js/search/navbarSearch.js" asp-append-version="true"></script>
 
         @await RenderSectionAsync("Scripts", required: false)
     </body>

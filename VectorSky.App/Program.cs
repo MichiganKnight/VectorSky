@@ -1,6 +1,10 @@
+using VectorSky.App.Extensions;
+
 WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllersWithViews();
+
+builder.Services.AddVectorSkyServices(builder.Configuration);
 
 WebApplication app = builder.Build();
 

@@ -6,13 +6,37 @@
             VectorSky
         </a>
         
-        <div class="navbar-controls ms-auto">
-            <select id="unitSystemSelect" class="form-select unit-system-select" aria-label="Measurement System" title="Measurement System">
+        <div class="navbar-controls ms-auto flex-wrap">
+            <div class="navbar-active-location">
+                <button type="button" id="useCurrentLocation" class="btn btn-outline-secondary" title="Use My Location" aria-label="Use My Location">
+                    <i class="bi bi-crosshair"></i>
+                </button>
+                
+                <span data-active-location></span>
+                
+                <small class="text-secondary" data-location-status aria-live="polite"></small>
+            </div>
+            
+            <div class="navbar-search-container">
+                <form asp-controller="Search" asp-action="Suggestions" method="get" class="navbar-search" data-navbar-search>
+                    <div class="input-group">
+                        <input type="search" name="q" class="form-control navbar-search-input" placeholder="Search Locations..." aria-label="Search Locations" maxlength="100" autocomplete="off" data-navbar-search-input />
+                        
+                        <button type="submit" class="btn btn-outline-secondary" aria-label="Search">
+                            <i class="bi bi-search"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="navbar-search-results d-none" data-navbar-search-results aria-live="polite"></div>
+                </form>
+            </div>
+            
+            <select id="unitSystemSelect" class="form-select unit-system-select" aria-label="Measurement System">
                 <option value="imperial">Imperial</option>
                 <option value="metric">Metric</option>
             </select>
             
-            <button id="themeToggle" type="button" class="theme-toggle" title="Toggle Theme" aria-label="Toggle Theme">
+            <button id="themeToggle" type="button" class="theme-toggle" aria-label="Toggle Theme">
                 <i class="bi bi-sun-fill"></i>
             </button>
         </div>

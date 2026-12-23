@@ -7,6 +7,8 @@
 
 @import url("components/buttons.css");
 @import url("components/cards.css");
+@import url("components/locations.css");
+@import url("components/search.css");
 
 .form-control,
 .form-select {

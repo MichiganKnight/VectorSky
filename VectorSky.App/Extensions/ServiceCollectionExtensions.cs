@@ -1,0 +1,71 @@
+using System.Net;
+using Microsoft.Extensions.Options;
+using VectorSky.App.Cache;
+using VectorSky.App.Config;
+using VectorSky.App.Integrations.OpenMeteo;
+using VectorSky.App.Mapping;
+using VectorSky.App.Services;
+
+namespace VectorSky.App.Extensions
+{
+    public static class ServiceCollectionExtensions
+    {
+        public static void AddVectorSkyServices(this IServiceCollection services, IConfiguration configuration)
+        {
+            AddOptions(services, configuration);
+            AddCaching(services);
+            AddOpenMeteoIntegration(services);
+            AddApplicationServices(services);
+        }
+
+        private static void AddOptions(IServiceCollection services, IConfiguration configuration)
+        {
+            services.Configure<OpenMeteoOptions>(configuration.GetSection(OpenMeteoOptions.SectionName));
+            services.Configure<CacheOptions>(configuration.GetSection(CacheOptions.SectionName));
+            services.Configure<LocationOptions>(configuration.GetSection(LocationOptions.SectionName));
+        }
+
+        private static void AddCaching(IServiceCollection services)
+        {
+            services.AddMemoryCache();
+
+            services.AddSingleton<ICacheService, MemoryCacheService>();
+        }
+
+        private static void AddOpenMeteoIntegration(IServiceCollection services)
+        {
+            services.AddHttpClient<IOpenMeteoGeocodingApiClient, OpenMeteoGeocodingApiClient>((serviceProvider, client) =>
+                {
+                    OpenMeteoOptions options = serviceProvider.GetRequiredService<IOptions<OpenMeteoOptions>>().Value;
+
+                    ConfigureClient(client, options.GeocodingBaseUrl);
+                })
+                .ConfigurePrimaryHttpMessageHandler(CreateHttpHandler);
+        }
+
+        private static void AddApplicationServices(IServiceCollection services)
+        {
+            services.AddScoped<ISearchViewModelMapper, SearchViewModelMapper>();
+
+            services.AddScoped<ISearchService, SearchService>();
+        }
+
+        private static void ConfigureClient(HttpClient client, string baseUrl)
+        {
+            client.BaseAddress = new Uri(baseUrl.TrimEnd('/') + "/");
+
+            client.Timeout = TimeSpan.FromSeconds(15);
+
+            client.DefaultRequestHeaders.Accept.ParseAdd("application/json");
+            client.DefaultRequestHeaders.UserAgent.ParseAdd("VectorSky/1.0");
+        }
+
+        private static HttpClientHandler CreateHttpHandler()
+        {
+            return new HttpClientHandler
+            {
+                AutomaticDecompression = DecompressionMethods.GZip | DecompressionMethods.Deflate | DecompressionMethods.Brotli
+            };
+        }
+    }
+}
