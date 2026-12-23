@@ -1,0 +1,5 @@
+.app-footer {
+    background: var(--vs-navbar);
+    color: var(--vs-text-muted);
+    border-top: 1px solid var(--vs-border);
+}

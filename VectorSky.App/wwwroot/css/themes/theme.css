@@ -1,0 +1,119 @@
+:root {
+    --vs-theme-transition-duration: .2s;
+    --vs-theme-transition-easing: ease;
+    
+    --vs-interaction-transition-duration: .15s;
+    --vs-interaction-transition-easing: ease;
+}
+
+[data-theme="dark"] {
+    color-scheme: dark;
+    
+    --vs-bg: #17181A;
+    
+    --vs-surface: #1E2023;
+    --vs-surface-alt: #282B30;
+    
+    --vs-navbar: #1B1D20;
+    --vs-sidebar: #191B1E;
+    
+    --vs-border: #3A3F46;
+    
+    --vs-card-hover-border: #4A5058;
+    --vs-card-hover-shadow: 0 .5rem 1rem rgba(0, 0, 0, .26);
+
+    --vs-table-bg: #1E2023;
+    --vs-table-header: #25282C;
+    --vs-table-row-alt: #22252A;
+    --vs-table-hover: #2D3137;
+
+    --vs-primary: #4C8DFF;
+    --vs-success: #35A66F;
+    --vs-warning: #D9A624;
+    --vs-danger: #E05A63;
+
+    --vs-text: #E9ECEF;
+    --vs-text-muted: #A7ADB5;
+
+    --vs-primary-rgb: 76, 141, 255;
+    --vs-success-rgb: 53, 166, 111;
+    --vs-warning-rgb: 217, 166, 36;
+    --vs-danger-rgb: 224, 90, 99;
+}
+
+[data-theme="light"] {
+    color-scheme: light;
+
+    --vs-bg: #F4F5F7;
+
+    --vs-surface: #FAFAFB;
+    --vs-surface-alt: #EEF0F2;
+
+    --vs-navbar: #FAFAFB;
+    --vs-sidebar: #F3F4F6;
+
+    --vs-border: #D6D9DE;
+
+    --vs-card-hover-border: #C7CBD1;
+    --vs-card-hover-shadow: 0 .5rem 1rem rgba(0, 0, 0, .10);
+
+    --vs-table-bg: #FAFAFB;
+    --vs-table-header: #EEF0F2;
+    --vs-table-row-alt: #F5F6F8;
+    --vs-table-hover: #E8EBEE;
+
+    --vs-primary: #2F6FDB;
+    --vs-success: #2E8B63;
+    --vs-warning: #B98514;
+    --vs-danger: #C94D55;
+
+    --vs-text: #24272B;
+    --vs-text-muted: #666D76;
+
+    --vs-primary-rgb: 47, 111, 219;
+    --vs-success-rgb: 46, 139, 99;
+    --vs-warning-rgb: 185, 133, 20;
+    --vs-danger-rgb: 201, 77, 85;
+}
+
+/* Bootstrap Theme Integration */
+
+[data-theme] {
+    --bs-body-bg: var(--vs-bg);
+    --bs-body-color: var(--vs-text);
+    --bs-secondary-color: var(--vs-text-muted);
+    --bs-border-color: var(--vs-border);
+    --bs-primary: var(--vs-primary);
+    --bs-primary-rgb: var(--vs-primary-rgb);
+}
+
+/* Theme Transitions */
+
+body,
+main,
+.navbar-vectorsky,
+.sidebar,
+.app-footer,
+.card,
+.card-header,
+.card-footer,
+.table,
+.table th,
+.table td,
+.list-group-item,
+.form-control,
+.form-select,
+.theme-toggle {
+    transition: background-color var(--vs-theme-transition-duration) var(--vs-theme-transition-easing), color var(--vs-theme-transition-duration) var(--vs-theme-transition-easing), border-color var(--vs-theme-transition-duration) var(--vs-theme-transition-easing);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}

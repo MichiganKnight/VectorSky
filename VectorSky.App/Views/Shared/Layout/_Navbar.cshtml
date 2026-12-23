@@ -1,0 +1,20 @@
+<nav class="navbar navbar-expand-lg navbar-vectorsky shadow-sm">
+    <div class="container-fluid">
+        <a class="navbar-brand" asp-controller="Dashboard" asp-action="Index">
+            <i class="bi bi-cloud-sun-fill me-2"></i>
+            
+            VectorSky
+        </a>
+        
+        <div class="navbar-controls ms-auto">
+            <select id="unitSystemSelect" class="form-select unit-system-select" aria-label="Measurement System" title="Measurement System">
+                <option value="imperial">Imperial</option>
+                <option value="metric">Metric</option>
+            </select>
+            
+            <button id="themeToggle" type="button" class="theme-toggle" title="Toggle Theme" aria-label="Toggle Theme">
+                <i class="bi bi-sun-fill"></i>
+            </button>
+        </div>
+    </div>
+</nav>

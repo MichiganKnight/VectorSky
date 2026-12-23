@@ -1,0 +1,19 @@
+@using VectorSky.App.ViewModels.NavigationInfo
+@model IReadOnlyList<VectorSky.App.ViewModels.NavigationInfo.NavigationItemViewModel>
+
+<div class="list-group list-group-flush sidebar-navigation">
+    <div class="sidebar-header">
+        GENERAL
+    </div>
+    
+    @foreach (NavigationItemViewModel item in Model)
+    {
+        <a asp-controller="@item.Controller" asp-action="@item.Action" class="list-group-item list-group-item-action @(item.IsActive ? "active" : "")" aria-current="@(item.IsActive ? "page" : null)">
+            <span class="sidebar-icon">
+                <i class="@item.Icon"></i>
+            </span>
+            
+            @item.Name
+        </a>   
+    }
+</div>

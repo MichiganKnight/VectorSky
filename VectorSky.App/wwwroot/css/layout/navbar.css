@@ -1,0 +1,83 @@
+.navbar-vectorsky {
+    background: var(--vs-navbar);
+    color: var(--vs-text);
+    border-bottom: 1px solid var(--vs-border);
+}
+
+.navbar-vectorsky .navbar-brand {
+    display: inline-flex;
+    align-items: center;
+    color: var(--vs-text);
+    font-weight: 700;
+}
+
+.navbar-vectorsky .navbar-brand:hover {
+    color: var(--vs-text);
+}
+
+.navbar-vectorsky .navbar-brand i {
+    color: var(--vs-primary);
+    font-size: 1.4rem;
+}
+
+.navbar-controls {
+    display: flex;
+    align-items: center;
+    gap: .7rem;
+}
+
+.unit-system-select {
+    width: auto;
+    min-width: 110px;
+    color: var(--vs-text);
+    background-color: var(--vs-surface-alt);
+    border-color: var(--vs-border);
+}
+
+.unit-system-select:focus {
+    color: var(--vs-text);
+    background-color: var(--vs-surface-alt);
+    border-color: var(--vs-primary);
+    box-shadow: 0 0 0 .2rem rgba(var(--vs-primary-rgb), .15);
+}
+
+/* Theme Toggle */
+
+.theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    flex: 0 0 38px;
+    padding: 0;
+    background-color: var(--vs-surface-alt);
+    color: var(--vs-text-muted);
+    border: 1px solid var(--vs-border);
+    border-radius: 50%;
+}
+
+.theme-toggle:hover {
+    background-color: var(--vs-surface);
+    color: var(--vs-text);
+    border-color: var(--vs-card-hover-border);
+}
+
+.theme-toggle:active {
+    transform: scale(.95);
+}
+
+.theme-toggle:focus-visible {
+    outline: 2px solid var(--vs-primary);
+    outline-offset: 2px;
+}
+
+.theme-toggle i {
+    font-size: 1rem;
+}
+
+@media (max-width: 575.98px) {
+    .navbar-controls {
+        gap: .5rem;
+    }
+}

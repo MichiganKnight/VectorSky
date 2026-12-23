@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+
+<html lang="en" data-theme="dark" data-bs-theme="dark">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        
+        <title>@ViewData["Title"] - VectorSky</title>
+        
+        <script src="~/js/core/theme.js" asp-append-version="true"></script>
+        
+        <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+        <link rel="stylesheet" href="~/css/site.css" asp-append-version="true"/>
+        
+        @await RenderSectionAsync("Styles", required: false)
+    </head>
+    
+    <body>
+        <partial name="Layout/_Navbar" />
+        
+        <div class="container-fluid app-content">
+            <div class="row app-content-row">
+                <aside class="col-12 col-md-3 col-lg-2 sidebar">
+                    @await Component.InvokeAsync("Sidebar")
+                </aside>
+                
+                <main class="col-12 col-md-9 col-lg-10 py-3">
+                    @RenderBody()
+                </main>
+            </div>
+        </div>
+        
+        <partial name="Layout/_Footer"/>
+
+        <script src="~/lib/jquery/dist/jquery.min.js"></script>
+
+        <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+        <script src="~/js/core/appState.js" asp-append-version="true"></script>
+
+        @await RenderSectionAsync("Scripts", required: false)
+    </body>
+</html>

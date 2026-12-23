@@ -1,0 +1,21 @@
+.btn-outline-secondary {
+    --bs-btn-color: var(--vs-text-muted);
+    --bs-btn-border-color: var(--vs-border);
+    --bs-btn-hover-color: var(--vs-text);
+    --bs-btn-hover-bg: var(--vs-surface-alt);
+    --bs-btn-hover-border-color: var(--vs-card-hover-border);
+    --bs-btn-active-color: var(--vs-text);
+    --bs-btn-active-bg: var(--vs-surface-alt);
+    --bs-btn-active-border-color: var(--vs-border);
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--vs-primary);
+    --bs-btn-border-color: var(--vs-primary);
+    --bs-btn-hover-color: var(--vs-primary);
+    --bs-btn-hover-bg: rgba(var(--vs-primary-rgb), .12);
+    --bs-btn-hover-border-color: var(--vs-primary);
+    --bs-btn-active-color: var(--vs-primary);
+    --bs-btn-active-bg: rgba(var(--vs-primary-rgb), .2);
+    --bs-btn-active-border-color: var(--vs-primary);
+}

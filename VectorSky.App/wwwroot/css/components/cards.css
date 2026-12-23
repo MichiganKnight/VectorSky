@@ -1,0 +1,27 @@
+.card {
+    background: var(--vs-surface);
+    color: var(--vs-text);
+    border: 1px solid var(--vs-border);
+    border-radius: .7rem;
+}
+
+.card-header {
+    background: var(--vs-surface-alt);
+    border-bottom: 1px solid var(--vs-border);
+    font-weight: 600;
+}
+
+.card-footer {
+    background: var(--vs-surface-alt);
+    border-top: 1px solid var(--vs-border);
+}
+
+.card-interactive {
+    transition: transform var(--vs-interaction-transition-duration) var(--vs-interaction-transition-easing), border-color var(--vs-interaction-transition-duration) var(--vs-interaction-transition-easing), box-shadow var(--vs-interaction-transition-duration) var(--vs-interaction-transition-easing);
+}
+
+.card-interactive:hover {
+    transform: translateY(-2px);
+    border-color: var(--vs-card-hover-border);
+    box-shadow: var(--vs-card-hover-shadow);
+}

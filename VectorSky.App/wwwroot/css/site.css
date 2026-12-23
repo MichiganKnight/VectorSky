@@ -1,0 +1,28 @@
+@import url("themes/theme.css");
+
+@import url("layout/footer.css");
+@import url("layout/layout.css");
+@import url("layout/navbar.css");
+@import url("layout/sidebar.css");
+
+@import url("components/buttons.css");
+@import url("components/cards.css");
+
+.form-control,
+.form-select {
+    background-color: var(--vs-surface-alt);
+    color: var(--vs-text);
+    border-color: var(--vs-border);
+}
+
+.form-control::placeholder {
+    color: var(--vs-text-muted);
+}
+
+.form-control:focus,
+.form-select:focus {
+    background-color: var(--vs-surface-alt);
+    color: var(--vs-text);
+    border-color: var(--vs-primary);
+    box-shadow: 0 0 0 .2rem rgba(var(--vs-primary-rgb), .15);
+}
