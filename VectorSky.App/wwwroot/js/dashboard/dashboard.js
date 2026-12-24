@@ -73,6 +73,8 @@ document.addEventListener("DOMContentLoaded", async () => {
             weatherContent.innerHTML = html;
             
             refreshWeatherUnits();
+            
+            lastRequestedAt = Date.now();
         } catch (error) {
             if (error.name !== "AbortError" && !controller.signal.aborted) {
                 console.error("Unable to Load Weather:", error);

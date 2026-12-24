@@ -1,0 +1,37 @@
+<div class="radar-map-toolbar">
+    <div class="radar-location-controls">
+        <div class="radar-active-location">
+            <div class="radar-active-location-name"
+                 data-active-location>
+            </div>
+
+            <div class="radar-active-location-subtitle"
+                 data-active-location-subtitle>
+            </div>
+        </div>
+
+        <div class="radar-location-actions">
+
+            <select id="radarSavedLocations" class="form-select form-select-sm" aria-label="Saved Locations">
+                <option value="">
+                    Saved Locations
+                </option>
+            </select>
+
+            <button id="radarCenterLocation" class="btn btn-sm btn-outline-secondary" type="button" title="Center on Active Location" aria-label="Center on Active Location">
+                <i class="bi bi-crosshair"></i>
+            </button>
+        </div>
+    </div>
+
+    <div class="radar-layer-controls">
+        <div class="form-check form-switch mb-0">
+            <input type="checkbox" class="form-check-input" id="radarVisibility" data-radar-visibility checked/>
+
+            <label class="form-check-label" for="radarVisibility">
+                <i class="bi bi-cloud-rain me-1"></i>
+                Weather Radar
+            </label>
+        </div>
+    </div>
+</div>

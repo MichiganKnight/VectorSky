@@ -1,0 +1,53 @@
+<div class="radar-timeline" data-radar-timeline>
+    <div class="radar-timeline-controls">
+        <div class="radar-playback-controls">
+            <button type="button" class="btn btn-outline-primary radar-play-button" data-radar-play aria-label="Play Radar Animation" disabled>
+                <i class="bi bi-play-fill"></i>
+            </button>
+
+            <button type="button"class="btn btn-outline-secondary" data-radar-latest disabled>
+                <i class="bi bi-arrow-clockwise me-1"></i>
+                Latest
+            </button>
+        </div>
+
+        <div class="radar-frame-display">
+            <div class="radar-frame-time" data-radar-time>
+                --
+            </div>
+
+            <div class="radar-frame-kind"
+                 data-radar-kind>
+            </div>
+        </div>
+
+        <div class="radar-opacity-controls">
+            <label for="radarOpacity">
+                Opacity
+            </label>
+
+            <input type="range" id="radarOpacity" class="form-range" min="0" max="100" step="5" data-radar-opacity/>
+
+            <span data-radar-opacity-value></span>
+        </div>
+    </div>
+
+    <div class="radar-timeline-slider">
+        <input type="range" class="form-range radar-frame-slider" min="0" max="0" value="0" aria-label="Radar Timeline" data-radar-slider disabled/>
+
+        <div class="radar-timeline-labels">
+            <span class="radar-observed-label">
+                <i class="bi bi-circle-fill me-1"></i>
+                Observed Radar
+            </span>
+
+            <span class="radar-nowcast-label" data-radar-nowcast-label>
+                Nowcast
+            </span>
+        </div>
+    </div>
+
+    <div class="radar-timeline-status" data-radar-status aria-live="polite">
+        Loading Radar Metadata...
+    </div>
+</div>

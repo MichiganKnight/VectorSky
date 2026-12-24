@@ -2,6 +2,7 @@ using System.Net;
 using Microsoft.Extensions.Options;
 using VectorSky.App.Cache;
 using VectorSky.App.Config;
+using VectorSky.App.Integrations.LibreWxr;
 using VectorSky.App.Integrations.OpenMeteo;
 using VectorSky.App.Mapping;
 using VectorSky.App.Services;
@@ -15,6 +16,7 @@ namespace VectorSky.App.Extensions
             AddOptions(services, configuration);
             AddCaching(services);
             AddOpenMeteoIntegration(services);
+            AddLibreWxrIntegration(services);
             AddApplicationServices(services);
         }
 
@@ -23,6 +25,8 @@ namespace VectorSky.App.Extensions
             services.Configure<OpenMeteoOptions>(configuration.GetSection(OpenMeteoOptions.SectionName));
             services.Configure<CacheOptions>(configuration.GetSection(CacheOptions.SectionName));
             services.Configure<LocationOptions>(configuration.GetSection(LocationOptions.SectionName));
+            services.Configure<LibreWxrOptions>(configuration.GetSection(LibreWxrOptions.SectionName));
+            services.Configure<MapDisplayOptions>(configuration.GetSection(MapDisplayOptions.SectionName));
         }
 
         private static void AddCaching(IServiceCollection services)
@@ -30,6 +34,7 @@ namespace VectorSky.App.Extensions
             services.AddMemoryCache();
 
             services.AddSingleton<ICacheService, MemoryCacheService>();
+            services.AddSingleton<RadarTileCache>();
         }
 
         private static void AddOpenMeteoIntegration(IServiceCollection services)
@@ -50,6 +55,21 @@ namespace VectorSky.App.Extensions
                 })
                 .ConfigurePrimaryHttpMessageHandler(CreateHttpHandler);
         }
+        
+        private static void AddLibreWxrIntegration(IServiceCollection services)
+        {
+            services.AddHttpClient<ILibreWxrApiClient, LibreWxrApiClient>((serviceProvider, client) =>
+                {
+                    LibreWxrOptions options = serviceProvider.GetRequiredService<IOptions<LibreWxrOptions>>().Value;
+                
+                    ConfigureClient(client, options.BaseUrl);
+
+                    client.DefaultRequestHeaders.Accept.ParseAdd("image/png");
+
+                    client.MaxResponseContentBufferSize = 2 * 1024 * 1024;
+                })
+                .ConfigurePrimaryHttpMessageHandler(CreateHttpHandler);
+        }
 
         private static void AddApplicationServices(IServiceCollection services)
         {
@@ -58,6 +78,8 @@ namespace VectorSky.App.Extensions
 
             services.AddScoped<ISearchService, SearchService>();
             services.AddScoped<IWeatherService, WeatherService>();
+            services.AddScoped<IRadarService, RadarService>();
+            services.AddScoped<IRadarTileService, RadarTileService>();
         }
 
         private static void ConfigureClient(HttpClient client, string baseUrl)

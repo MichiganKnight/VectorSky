@@ -11,6 +11,7 @@
 @import url("components/search.css");
 @import url("components/weather.css");
 @import url("components/forecast.css");
+@import url("components/radar.css");
 
 .form-control,
 .form-select {

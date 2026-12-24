@@ -5,6 +5,14 @@ namespace VectorSky.App.Cache
     public sealed class CacheKeys
     {
         public const string ForecastCooldown = "open-meteo:forecast:cooldown";
+        
+        public const string RadarCatalog = "librewxr:catalog";
+
+        public const string RadarCatalogStale = "librewxr:catalog:stale";
+
+        public const string RadarMetadataCooldown = "librewxr:metadata:cooldown";
+
+        public const string RadarTileCooldown = "librewxr:tiles:cooldown";
 
         public static string LocationSearch(string query)
         {

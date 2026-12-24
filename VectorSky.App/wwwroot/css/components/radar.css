@@ -1,0 +1,328 @@
+/* Map Card */
+
+.radar-map-card {
+    min-width: 0;
+    overflow: hidden;
+}
+
+/* Map Toolbar */
+
+.radar-map-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: .9rem 1rem;
+    background: var(--vs-surface);
+    border-bottom: 1px solid var(--vs-border);
+}
+
+.radar-location-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    flex: 1 1 320px;
+    min-width: 0;
+}
+
+.radar-active-location {
+    min-width: 0;
+}
+
+.radar-active-location-name {
+    color: var(--vs-text);
+    font-size: .95rem;
+    font-weight: 600;
+}
+
+.radar-active-location-subtitle {
+    margin-top: .15rem;
+    color: var(--vs-text-muted);
+    font-size: .8rem;
+}
+
+.radar-location-actions {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    min-width: 0;
+}
+
+#radarSavedLocations {
+    width: 180px;
+    min-width: 0;
+}
+
+.radar-layer-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+}
+
+.radar-layer-controls .form-check-label {
+    color: var(--vs-text);
+    font-size: .875rem;
+    cursor: pointer;
+}
+
+/* Map Container */
+
+.radar-map-wrapper {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    height: clamp(380px, 65vh, 1000px);
+    overflow: hidden;
+    background: var(--vs-bg);
+}
+
+#radarMap {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.radar-map-status {
+    position: absolute;
+    z-index: 5;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    max-width: 90%;
+    padding: .85rem 1.25rem;
+    text-align: center;
+    color: var(--vs-text);
+    background: var(--vs-surface);
+    border: 1px solid var(--vs-border);
+    border-radius: .6rem;
+    box-shadow: var(--vs-card-hover-shadow);
+    pointer-events: none;
+}
+
+/* Radar Timeline */
+
+.radar-timeline {
+    padding: 1rem;
+    background: var(--vs-surface);
+    border-top: 1px solid var(--vs-border);
+}
+
+.radar-timeline-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .85rem;
+    margin-bottom: 1rem;
+}
+
+.radar-playback-controls {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+}
+
+.radar-play-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 40px;
+    height: 38px;
+}
+
+.radar-play-button i {
+    font-size: 1.2rem;
+}
+
+.radar-frame-display {
+    flex: 1 1 145px;
+    min-width: 0;
+    line-height: 1.35;
+}
+
+.radar-frame-time {
+    color: var(--vs-text);
+    font-size: .9rem;
+    font-weight: 600;
+}
+
+.radar-frame-kind {
+    color: var(--vs-primary);
+    font-size: .75rem;
+    font-weight: 500;
+}
+
+.radar-frame-kind.is-nowcast {
+    color: var(--vs-warning);
+}
+
+/* Opacity Control */
+
+.radar-opacity-controls {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+}
+
+.radar-opacity-controls label {
+    color: var(--vs-text-muted);
+    font-size: .8rem;
+}
+
+.radar-opacity-controls .form-range {
+    width: 100px;
+    margin-bottom: 0;
+}
+
+.radar-opacity-controls span {
+    min-width: 35px;
+    color: var(--vs-text);
+    font-size: .8rem;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Timeline Track */
+
+.radar-timeline-slider {
+    min-width: 0;
+}
+
+.radar-frame-slider {
+    --radar-observed-end: 100%;
+    width: 100%;
+    margin-bottom: .25rem;
+    cursor: pointer;
+}
+
+.radar-frame-slider::-webkit-slider-runnable-track {
+    height: 6px;
+    background: linear-gradient(to right, var(--vs-primary) 0%, var(--vs-primary) var(--radar-observed-end), var(--vs-warning) var(--radar-observed-end), var(--vs-warning) 100%);
+    border-radius: 10px;
+}
+
+.radar-frame-slider::-moz-range-track {
+    height: 6px;
+    background: linear-gradient(to right, var(--vs-primary) 0%, var(--vs-primary) var(--radar-observed-end), var(--vs-warning) var(--radar-observed-end), var(--vs-warning) 100%);
+    border-radius: 10px;
+}
+
+.radar-frame-slider::-webkit-slider-thumb {
+    margin-top: -5px;
+}
+
+.radar-frame-slider:disabled {
+    opacity: .45;
+    cursor: default;
+}
+
+/* Timeline Labels */
+
+.radar-timeline-labels {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .5rem;
+    font-size: .75rem;
+}
+
+.radar-observed-label {
+    color: var(--vs-primary);
+}
+
+.radar-observed-label i {
+    font-size: .55rem;
+}
+
+.radar-nowcast-label {
+    color: var(--vs-warning);
+}
+
+.radar-timeline-status {
+    margin-top: .75rem;
+    color: var(--vs-text-muted);
+    font-size: .75rem;
+}
+
+/* Hide Timeline When Radar Is Disabled */
+
+.radar-map-card[data-radar-enabled="false"] .radar-timeline {
+    display: none;
+}
+
+/* MapLibre Controls */
+
+.maplibregl-ctrl-group {
+    overflow: hidden;
+    border: 1px solid var(--vs-border);
+    border-radius: .5rem;
+    box-shadow: var(--vs-card-hover-shadow);
+}
+
+.maplibregl-ctrl-scale {
+    color: var(--vs-text);
+    background-color: var(--vs-surface);
+    border-color: var(--vs-text-muted);
+    font-size: 11px;
+}
+
+[data-theme="dark"] .maplibregl-ctrl-group {
+    background: var(--vs-surface);
+}
+
+[data-theme="dark"] .maplibregl-ctrl-group button + button {
+    border-color: var(--vs-border);
+}
+
+[data-theme="dark"] .maplibregl-ctrl-group button:hover {
+    background: var(--vs-surface-alt);
+}
+
+[data-theme="dark"] .maplibregl-ctrl-group .maplibregl-ctrl-icon {
+    filter: invert(1);
+}
+
+[data-theme="dark"] .maplibregl-ctrl-attrib {
+    color: var(--vs-text-muted);
+    background-color: rgba(30, 32, 35, .85);
+}
+
+[data-theme="dark"] .maplibregl-ctrl-attrib a {
+    color: var(--vs-text);
+}
+
+/* Responsive Layout */
+
+@media (max-width: 767.98px) {
+    .radar-map-wrapper {
+        height: clamp(340px, 55vh, 650px);
+    }
+
+    .radar-map-toolbar {
+        gap: .75rem;
+    }
+
+    .radar-location-controls {
+        gap: .75rem;
+    }
+
+    .radar-location-actions {
+        flex: 1 1 160px;
+    }
+
+    #radarSavedLocations {
+        flex: 1;
+        width: 100%;
+    }
+
+    .radar-opacity-controls {
+        flex: 1 1 100%;
+    }
+
+    .radar-opacity-controls .form-range {
+        flex: 1;
+        width: auto;
+    }
+}

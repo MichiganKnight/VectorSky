@@ -1,5 +1,12 @@
+@using System.Globalization
+@model VectorSky.App.ViewModels.RadarInfo.RadarPageViewModel
+
 @{
     ViewData["Title"] = "Live Map";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/lib/maplibre/maplibre-gl.css" asp-append-version="true" />
 }
 
 <div class="container-fluid radar-page">
@@ -8,24 +15,28 @@
             <h2 class="mb-1">
                 Live Map
             </h2>
-            
+
             <p class="text-secondary mb-0">
                 Weather Radar and Live Flight Tracking
             </p>
         </div>
     </div>
-    
-    <div class="card shadow-sm">
-        <div class="card-body py-5 text-center">
-            <i class="bi bi-globe-americas display-4 text-primary"></i>
+
+    <div class="card radar-map-card shadow-sm" id="radarMapContainer" data-dark-style="@Model.DarkStyleUrl" data-light-style="@Model.LightStyleUrl" data-default-zoom="@Model.DefaultZoom.ToString(CultureInfo.InvariantCulture)" data-default-opacity="@Model.DefaultOpacity.ToString(CultureInfo.InvariantCulture)" data-max-radar-zoom="@Model.MaximumRadarZoom" data-refresh-minutes="@Model.MetadataRefreshMinutes" data-animation-interval="@Model.AnimationIntervalMilliseconds" data-frames-url="@Url.Action("Frames", "Radar")" data-tile-base-url="@Url.Content("~/api/radar/tiles/")">
+        <partial name="~/Views/Radar/Partials/_MapToolbar.cshtml" />
+        
+        <div class="radar-map-wrapper">
+            <div id="radarMap"></div>
             
-            <h5 class="mt-3 mb-2">
-                Interactive Map
-            </h5>
-            
-            <p class="text-secondary mb-0">
-                MapLibre integration is coming in Phase 2.
-            </p>
+            <div id="radarMapStatus" class="radar-map-status">
+                Loading Map...
+            </div>
         </div>
+        
+        <partial name="~/Views/Radar/Partials/_RadarTimeline.cshtml"/>
     </div>
 </div>
+
+@section Scripts {
+    <script type="module" src="~/js/radar/radarMap.js" asp-append-version="true"></script>
+}

@@ -11,5 +11,9 @@ namespace VectorSky.App.Config
         public int ForecastFailureSeconds { get; init; } = 60;
 
         public int GeocodingMinutes { get; init; } = 2880;
+        
+        public int RadarMetadataMinutes { get; init; } = 3;
+
+        public int RadarMetadataStaleMinutes { get; init; } = 15;
     }
 }
