@@ -5,7 +5,7 @@
                 <i class="bi bi-search"></i>
             </span>
             
-            <input type="search" class="form-control" placeholder="Callsign, Registration, Type..." aria-label="Search Loaded Aircraft" data-aircraft-search>
+            <input type="search" class="form-control" placeholder="Flight, Airline, Registration, Type..." aria-label="Search Loaded Aircraft" data-aircraft-search>
         </div>
         
         <select class="form-select form-select-sm" aria-label="Aircraft Category" data-aircraft-category>
@@ -13,10 +13,19 @@
             <option value="commercial">Commercial (Estimated)</option>
             <option value="cargo">Cargo (Estimated)</option>
             <option value="military">Military (Feed Flagged)</option>
+            <option value="business">Business Aviation</option>
             <option value="helicopter">Helicopters</option>
             <option value="light">Light Aircraft</option>
             <option value="unknown">Unclassified</option>
         </select>
+        
+        <div class="form-check form-switch mb-0 aircraft-label-toggle">
+            <input type="checkbox" class="form-check-input" id="aircraftLabels" data-aircraft-labels checked />
+            
+            <label class="form-check-label" for="aircraftLabels">
+                Show Labels
+            </label>
+        </div>
     </div>
     
     <div class="aircraft-status">

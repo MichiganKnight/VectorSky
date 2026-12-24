@@ -6,7 +6,7 @@ using VectorSky.App.Models.AircraftInfo;
 
 namespace VectorSky.App.Services.AircraftInfo
 {
-    public sealed class AircraftService(IHttpClientFactory httpClientFactory, IMemoryCache cache, IOptions<AdsbOptions> options, ILogger<AircraftService> logger)
+    public sealed class AircraftService(IHttpClientFactory httpClientFactory, IMemoryCache cache, IOptions<AdsbOptions> options, ILogger<AircraftService> logger, IWebHostEnvironment environment)
     {
         private readonly AdsbOptions _options = options.Value;
         
@@ -141,7 +141,7 @@ namespace VectorSky.App.Services.AircraftInfo
                 };
         }
 
-        private static AircraftFeature? CreateFeature(AdsbAircraft aircraft)
+        private AircraftFeature? CreateFeature(AdsbAircraft aircraft)
         {
             if (string.IsNullOrWhiteSpace(aircraft.Hex) || aircraft.Latitude is not double latitude || aircraft.Longitude is not double longitude || !double.IsFinite(latitude) || !double.IsFinite(longitude) || latitude is < -90 or > 90 || longitude is < -180 or > 180 || aircraft.PositionAgeSeconds > 60)
             {
@@ -163,7 +163,25 @@ namespace VectorSky.App.Services.AircraftInfo
 
             string icon = heading.HasValue ? AircraftClassifier.GetIcon(aircraft) : "unknown";
             
-            return new AircraftFeature(hex, new AircraftGeometry([longitude, latitude]), new AircraftProperties(hex, aircraft.Callsign?.Trim() ?? string.Empty, aircraft.Registration?.Trim() ?? string.Empty, aircraft.AircraftType?.Trim() ?? string.Empty, aircraft.Description?.Trim() ?? string.Empty, aircraft.Category ?? string.Empty, AircraftClassifier.GetRole(aircraft), icon, onGround ? null : altitude, aircraft.GroundSpeed, heading, onGround));
+            string role = AircraftClassifier.GetRole(aircraft);
+            
+            AirlineInfo? airline = role == "military" ? null : AirlineCatalog.Find(aircraft.Callsign);
+
+            string logoFile = string.Empty;
+
+            if (airline is not null && !string.IsNullOrWhiteSpace(environment.WebRootPath))
+            {
+                string filename = $"{airline.Icao}.png";
+                
+                string path = Path.Combine(environment.WebRootPath, "images", "airlines", filename);
+
+                if (File.Exists(path))
+                {
+                    logoFile = filename;
+                }
+            }
+            
+            return new AircraftFeature(hex, new AircraftGeometry([longitude, latitude]), new AircraftProperties(hex, aircraft.Callsign?.Trim() ?? string.Empty, aircraft.Registration?.Trim() ?? string.Empty, aircraft.AircraftType?.Trim() ?? string.Empty, aircraft.Description?.Trim() ?? string.Empty, aircraft.Category ?? string.Empty, role, icon, onGround ? null : altitude, aircraft.GroundSpeed, heading, onGround, airline?.Icao ?? string.Empty, airline?.Name ?? string.Empty, airline?.ShortName ?? string.Empty, logoFile));
         }
     }
 }

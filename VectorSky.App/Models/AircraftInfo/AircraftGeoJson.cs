@@ -27,5 +27,11 @@ namespace VectorSky.App.Models.AircraftInfo
         double? AltitudeFeet,
         double? GroundSpeedKnots,
         double? Heading,
-        bool OnGround);
+        bool OnGround,
+
+        string AirlineCode,
+        string AirlineName,
+        string AirlineShortName,
+        string AirlineLogoFile
+    );
 }

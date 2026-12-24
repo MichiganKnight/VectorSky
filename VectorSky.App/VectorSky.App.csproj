@@ -10,4 +10,8 @@
       <PackageReference Include="GeoTimeZone" Version="7.0.0" />
     </ItemGroup>
 
+    <ItemGroup>
+      <Folder Include="wwwroot\images\airlines\" />
+    </ItemGroup>
+
 </Project>

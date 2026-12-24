@@ -22,7 +22,7 @@
         </div>
     </div>
 
-    <div class="card radar-map-card shadow-sm" id="radarMapContainer" data-dark-style="@Model.DarkStyleUrl" data-light-style="@Model.LightStyleUrl" data-default-zoom="@Model.DefaultZoom.ToString(CultureInfo.InvariantCulture)" data-default-opacity="@Model.DefaultOpacity.ToString(CultureInfo.InvariantCulture)" data-max-radar-zoom="@Model.MaximumRadarZoom" data-refresh-minutes="@Model.MetadataRefreshMinutes" data-animation-interval="@Model.AnimationIntervalMilliseconds" data-frames-url="@Url.Action("Frames", "Radar")" data-tile-base-url="@Url.Content("~/api/radar/tiles/")" data-time-zone-url="@Url.Action("GetTimeZone", "Radar")" data-aircraft-url="@Url.Action("Positions", "Aircraft")" data-aircraft-refresh-ms="20000">
+    <div class="card radar-map-card shadow-sm" id="radarMapContainer" data-dark-style="@Model.DarkStyleUrl" data-light-style="@Model.LightStyleUrl" data-default-zoom="@Model.DefaultZoom.ToString(CultureInfo.InvariantCulture)" data-default-opacity="@Model.DefaultOpacity.ToString(CultureInfo.InvariantCulture)" data-max-radar-zoom="@Model.MaximumRadarZoom" data-refresh-minutes="@Model.MetadataRefreshMinutes" data-animation-interval="@Model.AnimationIntervalMilliseconds" data-frames-url="@Url.Action("Frames", "Radar")" data-tile-base-url="@Url.Content("~/api/radar/tiles/")" data-time-zone-url="@Url.Action("GetTimeZone", "Radar")" data-aircraft-url="@Url.Action("Positions", "Aircraft")" data-aircraft-refresh-ms="20000" data-airline-logo-base="@Url.Content("~/images/airlines/")">
         <partial name="~/Views/Radar/Partials/_MapToolbar.cshtml" />
 
         <partial name="~/Views/Radar/Partials/_AircraftToolbar.cshtml" />
