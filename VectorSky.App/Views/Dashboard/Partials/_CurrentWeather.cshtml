@@ -1,0 +1,90 @@
+@model VectorSky.App.ViewModels.WeatherInfo.CurrentWeatherViewModel
+
+<div class="card weather-current-card shadow-sm mb-4">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <span>
+            <i class="bi bi-cloud-sun me-2"></i>
+            Current Weather
+        </span>
+        
+        <small class="text-secondary">
+            @Model.LocalTime.ToString("h:mm tt") Local
+        </small>
+    </div>
+    
+    <div class="card-body">
+        <div class="weather-current-main">
+            <i class="@Model.Condition.Icon weather-current-icon"></i>
+            
+            <div class="weather-current-info">
+                <div class="weather-current-temperature">
+                    <partial name="~/Views/Dashboard/Partials/_Measurement.cshtml" model="Model.Temperature" />
+                </div>
+                
+                <div class="weather-current-condition">
+                    @Model.Condition.Description
+                </div>
+                
+                <div class="text-secondary">
+                    Feels Like
+                    <partial name="~/Views/Dashboard/Partials/_Measurement.cshtml" model="Model.ApparentTemperature" />
+                </div>
+            </div>
+        </div>
+        
+        <div class="row g-3 mt-3">
+            <div class="col-12 col-sm-4">
+                <div class="weather-stat">
+                    <i class="bi bi-droplet-fill weather-stat-icon"></i>
+                    
+                    <div class="weather-stat-label">
+                        Humidity
+                    </div>
+                    
+                    <div class="weather-stat-value">
+                        @Model.Humidity
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-12 col-sm-4">
+                <div class="weather-stat">
+                    <i class="bi bi-wind weather-stat-icon"></i>
+                    
+                    <div class="weather-stat-label">
+                        Wind
+                    </div>
+                    
+                    <div class="weather-stat-value">
+                        <partial name="~/Views/Dashboard/Partials/_Measurement.cshtml" model="Model.WindSpeed" />
+                        
+                        <span class="weather-stat-direction">
+                            @Model.WindDirection
+                        </span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-12 col-sm-4">
+                <div class="weather-stat">
+                    <i class="bi bi-cloud-rain-fill weather-stat-icon"></i>
+                    
+                    <div class="weather-stat-label">
+                        Precipitation
+                    </div>
+                    
+                    <div class="weather-stat-value">
+                        <partial name="~/Views/Dashboard/Partials/_Measurement.cshtml" model="Model.Precipitation" />
+                    </div>
+                    
+                    @if (!string.IsNullOrWhiteSpace(Model.PrecipitationInterval))
+                    {
+                        <small class="text-secondary">
+                            @Model.PrecipitationInterval
+                        </small>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

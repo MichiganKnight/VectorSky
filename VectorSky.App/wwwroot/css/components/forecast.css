@@ -1,0 +1,114 @@
+/* Hourly Forecast */
+
+.hourly-forecast-list {
+    display: flex;
+    gap: .75rem;
+    overflow-x: auto;
+    padding-bottom: .75rem;
+    scrollbar-color: var(--vs-border) var(--vs-surface);
+    scrollbar-width: thin;
+}
+
+.hourly-forecast-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .45rem;
+    flex: 0 0 100px;
+    padding: .85rem .5rem;
+    background: var(--vs-surface-alt);
+    border: 1px solid var(--vs-border);
+    border-radius: .6rem;
+}
+
+.hourly-forecast-time {
+    font-size: .875rem;
+    font-weight: 500;
+}
+
+.hourly-forecast-icon {
+    margin: .25rem 0;
+    color: var(--vs-warning);
+    font-size: 1.8rem;
+}
+
+.hourly-forecast-temperature {
+    font-size: 1.05rem;
+    font-weight: 600;
+}
+
+.forecast-precipitation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .3rem;
+    color: var(--vs-primary);
+    font-size: .8rem;
+}
+
+/* Daily Forecast */
+
+.daily-forecast-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.daily-forecast-item {
+    display: grid;
+    grid-template-columns: minmax(90px, 1fr) minmax(160px, 2fr) 80px minmax(125px, 1fr);
+    align-items: center;
+    gap: 1rem;
+    padding: .9rem .75rem;
+    border-bottom: 1px solid var(--vs-border);
+}
+
+.daily-forecast-item:last-child {
+    border-bottom: 0;
+}
+
+.daily-forecast-day {
+    font-weight: 600;
+}
+
+.daily-forecast-condition {
+    display: flex;
+    align-items: center;
+    gap: .75em;
+    font-size: .875rem;
+}
+
+.daily-forecast-icon {
+    color: var(--vs-warning);
+    font-size: 1.5rem;
+}
+
+.daily-forecast-temperatures {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    font-size: .95rem;
+}
+
+.daily-temperature-low {
+    color: var(--vs-text-muted);
+}
+
+.daily-temperature-high {
+    color: var(--vs-text);
+    font-weight: 600;
+}
+
+@media (max-width: 767.98px) {
+    .daily-forecast-item {
+        grid-template-columns: 1fr 1fr;
+        gap: .5rem;
+    }
+
+    .daily-forecast-condition {
+        justify-content: flex-end;
+    }
+
+    .daily-forecast-item .forecast-precipitation {
+        justify-content: flex-start;
+    }
+}

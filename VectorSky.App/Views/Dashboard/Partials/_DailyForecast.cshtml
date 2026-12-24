@@ -1,0 +1,60 @@
+@using VectorSky.App.ViewModels.WeatherInfo
+@model IReadOnlyList<DailyWeatherViewModel>
+
+<section class="card mb-4 shadow-sm">
+    <div class="card-header">
+        <i class="bi bi-calendar-week me-2"></i>
+        7-Day Forecast
+    </div>
+    
+    <div class="card-body">
+        @if (Model.Count == 0)
+        {
+            <div class="text-secondary">
+                Daily forecast data is unavailable.
+            </div>
+        }
+        else
+        {
+            <div class="daily-forecast-list">
+                @foreach (DailyWeatherViewModel day in Model)
+                {
+                    <div class="daily-forecast-item">
+                        <div class="daily-forecast-date">
+                            <div class="daily-forecast-day">
+                                @day.DayDisplay
+                            </div>
+
+                            <small class="text-secondary">
+                                @day.Date.ToString("MMM d")
+                            </small>
+                        </div>
+                        
+                        <div class="daily-forecast-condition">
+                            <i class="@day.Condition.Icon daily-forecast-icon"></i>
+                            
+                            <span>
+                                @day.Condition.Description
+                            </span>
+                        </div>
+                        
+                        <div class="forecast-precipitation">
+                            <i class="bi bi-droplet-fill"></i>
+                            @day.PrecipitationProbability
+                        </div>
+                        
+                        <div class="daily-forecast-temperatures">
+                            <span class="daily-temperature-high">
+                                <partial name="~/Views/Dashboard/Partials/_Measurement.cshtml" model="day.HighTemperature" />
+                            </span>
+                            
+                            <span class="daily-temperature-low">
+                                <partial name="~/Views/Dashboard/Partials/_Measurement.cshtml" model="day.LowTemperature" />
+                            </span>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</section>

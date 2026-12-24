@@ -1,6 +1,7 @@
 using System.Globalization;
 using VectorSky.App.Integrations.OpenMeteo.DTOs;
 using VectorSky.App.Models;
+using VectorSky.App.Models.LocationInfo;
 
 namespace VectorSky.App.Integrations.OpenMeteo.Mappers
 {

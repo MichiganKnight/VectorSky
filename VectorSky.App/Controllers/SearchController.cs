@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using VectorSky.App.Mapping;
 using VectorSky.App.Models;
+using VectorSky.App.Models.LocationInfo;
 using VectorSky.App.Services;
 using VectorSky.App.ViewModels.SearchInfo;
 

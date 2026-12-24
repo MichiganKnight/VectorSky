@@ -1,0 +1,56 @@
+@model VectorSky.App.ViewModels.WeatherInfo.WeatherDashboardViewModel
+
+@if (!Model.HasForecast)
+{
+    <div class="card shadow-sm">
+        <div class="card-body py-5 text-center">
+            <i class="bi bi-cloud-slash display-5 text-secondary"></i>
+            
+            <h5 class="mt-3">
+                Weather Unavailable
+            </h5>
+            
+            <p class="text-secondary">
+                Unable to retrieve weather data for this location.
+            </p>
+            
+            <button type="button" class="btn btn-outline-primary" data-weather-retry>
+                <i class="bi bi-arrow-clockwise me-1"></i>
+                Retry
+            </button>
+        </div>
+    </div>
+}
+else
+{
+    if (Model.IsStale)
+    {
+        <div class="alert alert-warning d-flex justify-content-between align-items-center gap-3">
+            <div>
+                <i class="bi bi-exclamation-triangle me-1"></i>
+                Showing the last available forecast. Live weather updates are temporarily unavailable.
+            </div>
+            
+            <button type="button" class="btn btn-sm btn-outline-primary" data-weather-retry>
+                Retry
+            </button>
+        </div>
+    }
+    
+    <partial name="~/Views/Dashboard/Partials/_CurrentWeather.cshtml" model="Model.Current"/>
+    <partial name="~/Views/Dashboard/Partials/_HourlyForecast.cshtml" model="Model.Hourly"/>
+    <partial name="~/Views/Dashboard/Partials/_DailyForecast.cshtml" model="Model.Daily"/>
+    
+    <div class="d-flex justify-content-between flex-wrap gap-2 text-secondary small">
+        <span>
+            Timezone: @Model.Timezone
+        </span>
+        
+        @if (Model.FetchedUtc.HasValue)
+        {
+            <span>
+                Data Retrieved: @Model.FetchedUtc.Value.ToString("MMM d, HH:mm 'UTC'")
+            </span>
+        }
+    </div>
+}

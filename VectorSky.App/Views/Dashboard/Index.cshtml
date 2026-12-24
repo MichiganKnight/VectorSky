@@ -1,3 +1,6 @@
+@using Microsoft.Extensions.Options
+@using VectorSky.App.Config
+@inject IOptions<CacheOptions> CacheOptions
 @{
     ViewData["Title"] = "Weather Dashboard";
 }
@@ -23,21 +26,30 @@
     
     <partial name="~/Views/Dashboard/Partials/_SavedLocations.cshtml" />
     
-    <div class="card shadow-sm">
-        <div class="card-body py-5 text-center">
-            <i class="bi bi-cloud-sun display-4 text-primary"></i>
-            
-            <h5 class="mt-3 mb-2">
-                Current Weather
-            </h5>
-            
-            <p class="text-secondary mb-0">
-                Forecast data has not been connected yet.
-            </p>
+    <div class="alert alert-danger d-none" data-weather-error role="alert">
+        Unable to refresh weather data.
+        
+        <button type="button" class="btn btn-sm btn-outline-secondary ms-2" data-weather-retry>
+            Retry
+        </button>
+    </div>
+    
+    <div id="dashboard-weather-content" data-weather-url="@Url.Action("Weather", "Dashboard")" data-refresh-minutes="@CacheOptions.Value.ForecastMinutes">
+        <div class="card shadow-sm">
+            <div class="card-body py-5 text-center">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Loading Weather</span>
+                </div>
+                
+                <div class="text-primary mt-3">
+                    Loading Weather...
+                </div>
+            </div>
         </div>
     </div>
 </div>
 
 @section Scripts {
     <script src="~/js/dashboard/dashboardFavorites.js" asp-append-version="true"></script>
+    <script src="~/js/dashboard/dashboard.js" asp-append-version="true"></script>   
 }

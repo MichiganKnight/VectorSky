@@ -41,13 +41,23 @@ namespace VectorSky.App.Extensions
                     ConfigureClient(client, options.GeocodingBaseUrl);
                 })
                 .ConfigurePrimaryHttpMessageHandler(CreateHttpHandler);
+
+            services.AddHttpClient<IOpenMeteoApiClient, OpenMeteoApiClient>((serviceProvider, client) =>
+                {
+                    OpenMeteoOptions options = serviceProvider.GetRequiredService<IOptions<OpenMeteoOptions>>().Value;
+
+                    ConfigureClient(client, options.ForecastBaseUrl);
+                })
+                .ConfigurePrimaryHttpMessageHandler(CreateHttpHandler);
         }
 
         private static void AddApplicationServices(IServiceCollection services)
         {
             services.AddScoped<ISearchViewModelMapper, SearchViewModelMapper>();
+            services.AddScoped<IDashboardViewModelMapper, DashboardViewModelMapper>();
 
             services.AddScoped<ISearchService, SearchService>();
+            services.AddScoped<IWeatherService, WeatherService>();
         }
 
         private static void ConfigureClient(HttpClient client, string baseUrl)

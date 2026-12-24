@@ -1,0 +1,46 @@
+@using VectorSky.App.ViewModels.WeatherInfo
+@model IReadOnlyList<HourlyWeatherViewModel>
+
+<section class="card mb-4 shadow-sm">
+    <div class="card-header">
+        <i class="bi bi-clock-history me-2"></i>
+        Hourly Forecast
+    </div>
+    
+    <div class="card-body">
+        @if (Model.Count == 0)
+        {
+            <div class="text-secondary">
+                Hourly forecast data is unavailable.
+            </div>
+        }
+        else
+        {
+            <div class="hourly-forecast-list">
+                @foreach (HourlyWeatherViewModel hour in Model)
+                {
+                    <div class="hourly-forecast-item" title="@hour.Condition.Description">
+                        <div class="hourly-forecast-time">
+                            @hour.TimeDisplay
+                        </div>
+
+                        <small class="text-secondary">
+                            @hour.LocalTime.ToString("MMM d")
+                        </small>
+                        
+                        <i class="@hour.Condition.Icon hourly-forecast-icon" aria-label="@hour.Condition.Description" role="img"></i>
+                        
+                        <div class="hourly-forecast-temperature">
+                            <partial name="~/Views/Dashboard/Partials/_Measurement.cshtml" model="hour.Temperature" />
+                        </div>
+                        
+                        <div class="forecast-precipitation">
+                            <i class="bi bi-droplet-fill"></i>
+                            @hour.PrecipitationProbability
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</section>

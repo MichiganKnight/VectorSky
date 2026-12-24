@@ -1,4 +1,4 @@
-namespace VectorSky.App.Models
+namespace VectorSky.App.Models.LocationInfo
 {
     public sealed class Location
     {

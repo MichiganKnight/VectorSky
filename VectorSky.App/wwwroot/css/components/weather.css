@@ -1,0 +1,74 @@
+.weather-current-main {
+    display: flex;
+    align-items: center;
+    gap: 1.75rem;
+    padding: .75rem 1rem;
+}
+
+.weather-current-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 100px;
+    color: var(--vs-warning);
+    font-size: 5rem;
+    line-height: 1;
+}
+
+.weather-current-temperature {
+    color: var(--vs-text);
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -.04em;
+}
+
+.weather-current-condition {
+    margin-top: .35rem;
+    font-size: 1.15rem;
+    font-weight: 500;
+}
+
+.weather-stat {
+    height: 100%;
+    padding: 1rem;
+    background: var(--vs-surface-alt);
+    border: 1px solid var(--vs-border);
+    border-radius: .6rem;
+}
+
+.weather-stat-icon {
+    color: var(--vs-primary);
+    font-size: 1.3rem;
+}
+
+.weather-stat-label {
+    margin-top: .6rem;
+    color: var(--vs-text-muted);
+    font-size: .8rem;
+}
+
+.weather-stat-value {
+    margin-top: .2rem;
+    color: var(--vs-text);
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.weather-stat-direction {
+    color: var(--vs-text-muted);
+    font-size: .8rem;
+    font-weight: 400;
+}
+
+@media (max-width: 575.98px) {
+    .weather-current-main {
+        gap: 1rem;
+        padding: .5rem;
+    }
+
+    .weather-current-icon {
+        flex-basis: 65px;
+        font-size: 3.5rem;
+    }
+}

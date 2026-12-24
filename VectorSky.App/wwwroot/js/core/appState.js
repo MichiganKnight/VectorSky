@@ -3,6 +3,7 @@ const vectorSkyState = (() => {
     const activeLocationStorageKey = "vectorSky.activeLocation";
     
     let locationRequestId = 0;
+    let locationInitializationPromise = null;
     
     const defaults = document.body.dataset;
     
@@ -128,13 +129,13 @@ const vectorSkyState = (() => {
             });
         });
     }
-    
-    async function initializeLocation() {
-        if (activeLocation) {
-            return;
+
+    function initializeLocation() {
+        if (!locationInitializationPromise) {
+            locationInitializationPromise = activeLocation ? Promise.resolve() : useCurrentLocation(true);
         }
-        
-        await useCurrentLocation(true);
+
+        return locationInitializationPromise;
     }
     
     function getUnitSystem() {

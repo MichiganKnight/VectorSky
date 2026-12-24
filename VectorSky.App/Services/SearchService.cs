@@ -6,6 +6,7 @@ using VectorSky.App.Integrations.OpenMeteo;
 using VectorSky.App.Integrations.OpenMeteo.DTOs;
 using VectorSky.App.Integrations.OpenMeteo.Mappers;
 using VectorSky.App.Models;
+using VectorSky.App.Models.LocationInfo;
 
 namespace VectorSky.App.Services
 {

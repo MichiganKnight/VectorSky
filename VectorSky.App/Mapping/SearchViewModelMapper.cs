@@ -1,4 +1,5 @@
 using VectorSky.App.Models;
+using VectorSky.App.Models.LocationInfo;
 using VectorSky.App.ViewModels.SearchInfo;
 
 namespace VectorSky.App.Mapping
