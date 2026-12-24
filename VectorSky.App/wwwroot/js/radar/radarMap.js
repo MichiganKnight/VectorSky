@@ -1,6 +1,7 @@
 import * as maplibregl from "https://unpkg.com/maplibre-gl@6.23.1/dist/maplibre-gl.mjs";
 
 import {RadarTimeline} from "./radarTimeline.js";
+import {AircraftLayer} from "./aircraftLayer.js";
 
 document.addEventListener("DOMContentLoaded", async () => {
     const container = document.getElementById("radarMapContainer");
@@ -125,6 +126,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     const marker = new maplibregl.Marker({color: "#4C8DFF"}).setLngLat(getCoordinates(activeLocation)).addTo(map);
 
     const radarTimeline = new RadarTimeline(map, container);
+    
+    const aircraftLayer = new AircraftLayer(map, container, maplibregl.Popup);
 
     let timeZoneVersion = 0;
 
@@ -173,7 +176,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         }
     }
 
-    refreshRadarTimeZone();
+    await refreshRadarTimeZone();
 
     const mapWrapper = container.querySelector(".radar-map-wrapper");
 
@@ -195,6 +198,8 @@ document.addEventListener("DOMContentLoaded", async () => {
         improveMapLabels();
 
         radarTimeline.onStyleReady();
+
+        aircraftLayer.onStyleReady();
     });
 
     map.on("error", event => {
@@ -312,6 +317,8 @@ document.addEventListener("DOMContentLoaded", async () => {
         activeStyle = style;
 
         radarTimeline.onStyleChanging();
+
+        aircraftLayer.onStyleChanging();
 
         mapStatus.textContent = "Loading Map Style...";
 

@@ -1,0 +1,102 @@
+/* Aircraft Toolbar */
+
+.aircraft-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .75rem;
+    padding: .75rem 1rem;
+    background: var(--vs-surface);
+    border-bottom: 1px solid var(--vs-border);
+}
+
+.aircraft-search-controls {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    gap: .75rem;
+    min-width: 0;
+}
+
+.aircraft-search-controls .input-group {
+    max-width: 340px;
+}
+
+.aircraft-search-controls .form-select {
+    width: 210px;
+}
+
+/* Aircraft Status */
+
+.aircraft-status {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .75rem;
+    color: var(--vs-text-muted);
+    font-size: .8rem;
+}
+
+.aircraft-status a {
+    color: var(--vs-text-muted);
+}
+
+/* Aircraft Details Popup */
+
+.aircraft-popup .maplibregl-popup-content {
+    min-width: 235px;
+    max-width: 320px;
+    padding: 1rem;
+    color: var(--vs-text);
+    background: var(--vs-surface);
+    border: 1px solid var(--vs-border);
+    border-radius: .65rem;
+}
+
+.aircraft-popup-content h6 {
+    margin-bottom: .75rem;
+    padding-right: 1rem;
+    color: var(--vs-text);
+    font-weight: 700;
+}
+
+.aircraft-popup-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: .3rem 0;
+    font-size: .8rem;
+}
+
+.aircraft-popup-row span {
+    color: var(--vs-text-muted);
+}
+
+.aircraft-popup-row strong {
+    text-align: right;
+    font-weight: 500;
+    text-transform: capitalize;
+}
+
+.aircraft-popup .maplibregl-popup-close-button {
+    color: var(--vs-text);
+    font-size: 1.25rem;
+}
+
+/* Responsive Layout */
+
+@media (max-width: 767.98px) {
+    .aircraft-search-controls {
+        flex-wrap: wrap;
+        flex-basis: 100%;
+    }
+
+    .aircraft-search-controls .input-group {
+        max-width: none;
+    }
+
+    .aircraft-search-controls .form-select {
+        width: 100%;
+    }
+}

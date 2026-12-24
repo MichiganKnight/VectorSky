@@ -13,6 +13,8 @@
 @import url("components/forecast.css");
 @import url("components/radar.css");
 
+@import url("aircraft.css");
+
 .form-control,
 .form-select {
     background-color: var(--vs-surface-alt);

@@ -1,0 +1,31 @@
+<div class="aircraft-toolbar d-none" data-aircraft-controls>
+    <div class="aircraft-search-controls">
+        <div class="input-group input-group-sm">
+            <span class="input-group-text">
+                <i class="bi bi-search"></i>
+            </span>
+            
+            <input type="search" class="form-control" placeholder="Callsign, Registration, Type..." aria-label="Search Loaded Aircraft" data-aircraft-search>
+        </div>
+        
+        <select class="form-select form-select-sm" aria-label="Aircraft Category" data-aircraft-category>
+            <option value="all">All Aircraft</option>
+            <option value="commercial">Commercial (Estimated)</option>
+            <option value="cargo">Cargo (Estimated)</option>
+            <option value="military">Military (Feed Flagged)</option>
+            <option value="helicopter">Helicopters</option>
+            <option value="light">Light Aircraft</option>
+            <option value="unknown">Unclassified</option>
+        </select>
+    </div>
+    
+    <div class="aircraft-status">
+        <span data-aircraft-status aria-live="polite">
+            Loading Aircraft...
+        </span>
+        
+        <a href="https://adsb.lol/" target="_blank" rel="noopener noreferrer">
+            adsb.lol
+        </a>
+    </div>
+</div>
