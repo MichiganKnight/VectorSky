@@ -61,8 +61,9 @@ document.addEventListener("DOMContentLoaded", async () => {
             minZoom: 2,
             maxZoom: 18,
 
-            dragRotate: false,
+            pixelRatio: Math.max(2, window.devicePixelRatio || 1),
 
+            dragRotate: false,
             pitchWithRotate: false
         });
     } catch (error) {
@@ -125,6 +126,55 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     const radarTimeline = new RadarTimeline(map, container);
 
+    let timeZoneVersion = 0;
+
+    async function refreshRadarTimeZone() {
+        const version = ++timeZoneVersion;
+
+        const location = vectorSkyState.getActiveLocation();
+
+        if (!location) {
+            radarTimeline.setTimeZone("UTC");
+
+            return;
+        }
+
+        const existingTimeZone = location.timeZone ?? location.timezone;
+
+        if (existingTimeZone && radarTimeline.setTimeZone(existingTimeZone)) {
+            return;
+        }
+
+        radarTimeline.setTimeZone("UTC");
+
+        try {
+            const url = new URL(container.dataset.timeZoneUrl, window.location.origin);
+
+            url.searchParams.set("latitude", location.latitude);
+            url.searchParams.set("longitude", location.longitude);
+
+            const response = await fetch(url);
+
+            if (!response.ok) {
+                throw new Error(`Time Zone Lookup Returned ${response.status}`);
+            }
+
+            const result = await response.json();
+
+            if (version !== timeZoneVersion) {
+                return;
+            }
+
+            radarTimeline.setTimeZone(result.timeZone);
+        } catch (error) {
+            if (version === timeZoneVersion) {
+                console.warn("Unable to Resolve Radar Time Zone:", error);
+            }
+        }
+    }
+
+    refreshRadarTimeZone();
+
     const mapWrapper = container.querySelector(".radar-map-wrapper");
 
     const resizeObserver = new ResizeObserver(() => {
@@ -141,6 +191,8 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     map.on("style.load", () => {
         mapStatus.classList.add("d-none");
+
+        improveMapLabels();
 
         radarTimeline.onStyleReady();
     });
@@ -204,6 +256,26 @@ document.addEventListener("DOMContentLoaded", async () => {
         savedLocations.value = "";
     }
 
+    function improveMapLabels() {
+        const layers = map.getStyle()?.layers ?? [];
+
+        for (const layer of layers) {
+            if (layer.type !== "symbol") {
+                continue;
+            }
+
+            if (layer["source-layer"] !== "place") {
+                continue;
+            }
+
+            if (!layer.layout?.["text-field"]) {
+                continue;
+            }
+
+            map.setPaintProperty(layer.id, "text-halo-blur", 0);
+        }
+    }
+
     savedLocations.addEventListener("change", () => {
         const location = vectorSkyFavorites.locations.getAll().find(location => location.id === savedLocations.value);
 
@@ -220,6 +292,8 @@ document.addEventListener("DOMContentLoaded", async () => {
         centerOnActiveLocation();
 
         refreshSavedLocations();
+
+        refreshRadarTimeZone();
     });
 
     document.addEventListener("vectorSky:favoritesChanged", refreshSavedLocations);

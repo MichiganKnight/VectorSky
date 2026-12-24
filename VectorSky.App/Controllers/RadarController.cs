@@ -1,3 +1,4 @@
+using GeoTimeZone;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Options;
 using VectorSky.App.Config;
@@ -87,6 +88,22 @@ namespace VectorSky.App.Controllers
             Response.Headers["Cache-Control"] = remainingSeconds > 0 ? $"public, max-age={remainingSeconds}" : "no-store";
 
             return File(tile.Bytes, "image/png");
+        }
+        
+        [HttpGet("/api/radar/timezone")]
+        public IActionResult GetTimeZone(double? latitude, double? longitude)
+        {
+            if (latitude is null || longitude is null || !double.IsFinite(latitude.Value) || !double.IsFinite(longitude.Value) || latitude.Value is < -90 or > 90 || longitude.Value is < -180 or > 180)
+            {
+                return BadRequest("Invalid Coordinates");
+            }
+
+            string timeZone = TimeZoneLookup.GetTimeZone(latitude.Value, longitude.Value).Result;
+
+            return Ok(new
+            {
+                TimeZone = timeZone
+            });
         }
 
         private bool IsValidTile(int zoom, int x, int y)

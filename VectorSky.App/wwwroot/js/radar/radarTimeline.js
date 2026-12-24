@@ -63,6 +63,8 @@ export class RadarTimeline {
         if (!this.visible) {
             this.status.textContent = "Weather Radar Disabled";
         }
+
+        this.timeZone = "UTC";
     }
 
     bindEvents() {
@@ -295,12 +297,13 @@ export class RadarTimeline {
 
     formatTime(timestamp) {
         return new Date(timestamp * 1000).toLocaleString("en-US", {
-                month: "short",
-                day: "numeric",
-                hour: "numeric",
-                minute: "2-digit",
-                timeZone: "UTC"
-            }) + " UTC";
+            month: "short",
+            day: "numeric",
+            hour: "numeric",
+            minute: "2-digit",
+            timeZone: this.timeZone,
+            timeZoneName: "short"
+        });
     }
 
     play() {
@@ -377,5 +380,29 @@ export class RadarTimeline {
         if (Date.now() - this.lastFetchedAt >= this.refreshMilliseconds) {
             this.refreshMetadata();
         }
+    }
+
+    setTimeZone(timeZone) {
+        if (!timeZone || typeof timeZone !== "string") {
+            return false;
+        }
+
+        try {
+            new Intl.DateTimeFormat("en-US", {
+                timeZone
+            });
+        } catch {
+            return false;
+        }
+
+        this.timeZone = timeZone;
+
+        const frame = this.layers.current?.frame;
+
+        if (frame) {
+            this.timeLabel.textContent = this.formatTime(frame.timestamp);
+        }
+
+        return true;
     }
 }
